@@ -4,35 +4,27 @@ backend:
   branch: main
 
 site_url: https://techno-ork.ru
-display_url: https://techno-ork.ru
 locale: ru
-
-# Куда складывать загруженные картинки
-media_folder: "img/uploads"
-public_folder: "/img/uploads"
+media_folder: "assets/uploads"
+public_path: "/assets/uploads"
 
 collections:
   - name: "articles"
     label: "Статьи"
-    label_singular: "Статья"
-    folder: "_articles"
+    folder: "articles"
     create: true
-    slug: "{{slug}}"
-    sortable_fields: ["title", "date"]
-    summary: "{{title}} — {{date | date('%d.%m.%Y')}}"
+    extension: "md"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
-      - label: "Заголовок"
-        name: "title"
+      - name: "title"
+        label: "Заголовок"
         widget: "string"
-      - label: "Дата"
-        name: "date"
+      - name: "date"
+        label: "Дата"
         widget: "datetime"
-        date_format: "DD.MM.YYYY"
-        time_format: false
-      - label: "Краткое описание"
-        name: "excerpt"
-        widget: "text"
+        format: "YYYY-MM-DD"
+        default: ""
         required: false
-      - label: "Текст статьи"
-        name: "body"
+      - name: "body"
+        label: "Текст статьи"
         widget: "markdown"
