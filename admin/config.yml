@@ -2,29 +2,39 @@ backend:
   name: github
   repo: techno-ork/techno-ork
   branch: main
+  # Вход только по личному токену GitHub (без OAuth-моста)
+  auth_methods: [token]
 
 site_url: https://techno-ork.ru
+display_url: https://techno-ork.ru
 locale: ru
-media_folder: "assets/uploads"
-public_path: "/assets/uploads"
+
+# Куда складывать загруженные картинки
+media_folder: "img/uploads"
+public_folder: "/img/uploads"
 
 collections:
   - name: "articles"
     label: "Статьи"
-    folder: "articles"
+    label_singular: "Статья"
+    folder: "_articles"
     create: true
-    extension: "md"
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
+    sortable_fields: ["title", "date"]
+    summary: "{{title}} — {{date | date('%d.%m.%Y')}}"
     fields:
-      - name: "title"
-        label: "Заголовок"
+      - label: "Заголовок"
+        name: "title"
         widget: "string"
-      - name: "date"
-        label: "Дата"
+      - label: "Дата"
+        name: "date"
         widget: "datetime"
-        format: "YYYY-MM-DD"
-        default: ""
+        date_format: "DD.MM.YYYY"
+        time_format: false
+      - label: "Краткое описание"
+        name: "excerpt"
+        widget: "text"
         required: false
-      - name: "body"
-        label: "Текст статьи"
+      - label: "Текст статьи"
+        name: "body"
         widget: "markdown"
