@@ -2,8 +2,6 @@ backend:
   name: github
   repo: techno-ork/techno-ork
   branch: main
-  # Адрес OAuth-моста, который поставим на твой VPS
-  base_url: https://auth.techno-ork.ru
 
 site_url: https://techno-ork.ru
 display_url: https://techno-ork.ru
